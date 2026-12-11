@@ -1,0 +1,324 @@
+{
+  "preamble": {
+    "title": "elkyno/on-chain",
+    "description": "On-chain validators for elkyno",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "giftcard.gift_card.mint",
+      "redeemer": {
+        "title": "rdmr",
+        "schema": {
+          "$ref": "#/definitions/giftcard~1MintAction"
+        }
+      },
+      "parameters": [
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "utxo_ref",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        },
+        {
+          "title": "treasury_pkh",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+          }
+        },
+        {
+          "title": "fee_lovelace",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        }
+      ],
+      "compiledCode": "590258010100222229800aba2aba1aba0aab9faab9eaab9dab9a9bae0059bae0039bad002488888888896600264653001300b00198059806000cdc3a4001300b0024888966002600460166ea800e2646644b300130050018acc004c03cdd5003c00a2c80822b30013370e9001000c566002601e6ea801e00516404116403480684c8cc88c966002602a003132332259800980518099baa00c8acc004c028c04cdd519198008009bac30180082259800800c5300103d87a80008992cc004cdd7980d180b9baa00101f899ba548000cc0640052f5c1133003003301b0024054603200280ba2b30013370e9001000c56600266e3c008046264660020026eb0c06001c896600200314a115980099192cc004c038c05cdd5000c56600266e3cdd7180d980c1baa001014899b89013323322330020020012259800800c00e26464b3001337229101000018acc004cdc7a4410000189bad301d002802a0368998020021810801a036375c6036002603c00280e0cc028dd5980e180e980c9baa0034890014800229410164528202c301a301737546034602e6ea8004c0640062946266004004603400280a1017452820248a50404916404915980099b8748004006266e3c00804629410122024375c60220026eb4c048004c0500062c8090cc004dd59809980a180a0010021809180900091191919800800802112cc004006007132325980099b910060018acc004cdc7803000c4dd5980a801401501344cc010010c06400d0131bae301300130160014050297adef6c60300d375400460186ea8014dd7180798061baa0038b2014180580098031baa00b8a4d13656401001",
+      "hash": "e849e49fb85d9f312491c8e60c9f3961dd4d7eb78c91e9dce75d6ae6"
+    },
+    {
+      "title": "giftcard.gift_card.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "parameters": [
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "utxo_ref",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        },
+        {
+          "title": "treasury_pkh",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+          }
+        },
+        {
+          "title": "fee_lovelace",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        }
+      ],
+      "compiledCode": "590258010100222229800aba2aba1aba0aab9faab9eaab9dab9a9bae0059bae0039bad002488888888896600264653001300b00198059806000cdc3a4001300b0024888966002600460166ea800e2646644b300130050018acc004c03cdd5003c00a2c80822b30013370e9001000c566002601e6ea801e00516404116403480684c8cc88c966002602a003132332259800980518099baa00c8acc004c028c04cdd519198008009bac30180082259800800c5300103d87a80008992cc004cdd7980d180b9baa00101f899ba548000cc0640052f5c1133003003301b0024054603200280ba2b30013370e9001000c56600266e3c008046264660020026eb0c06001c896600200314a115980099192cc004c038c05cdd5000c56600266e3cdd7180d980c1baa001014899b89013323322330020020012259800800c00e26464b3001337229101000018acc004cdc7a4410000189bad301d002802a0368998020021810801a036375c6036002603c00280e0cc028dd5980e180e980c9baa0034890014800229410164528202c301a301737546034602e6ea8004c0640062946266004004603400280a1017452820248a50404916404915980099b8748004006266e3c00804629410122024375c60220026eb4c048004c0500062c8090cc004dd59809980a180a0010021809180900091191919800800802112cc004006007132325980099b910060018acc004cdc7803000c4dd5980a801401501344cc010010c06400d0131bae301300130160014050297adef6c60300d375400460186ea8014dd7180798061baa0038b2014180580098031baa00b8a4d13656401001",
+      "hash": "e849e49fb85d9f312491c8e60c9f3961dd4d7eb78c91e9dce75d6ae6"
+    },
+    {
+      "title": "giftcard.redeem.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/giftcard~1SmartDraftDatum"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/giftcard~1SpendAction"
+        }
+      },
+      "parameters": [
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "policy_id",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "settings_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "settings_token_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        }
+      ],
+      "compiledCode": "5905bb010100222229800aba4aba2aba1aba0aab9faab9eaab9dab9a9bae0059bae0049bae0039bae00248888888888896600264653001300c00198061806800cdc3a4005300c0024888966002600460186ea800e26466453001159800980098079baa0028994c004c050c054c054c0540066464660020026eacc05800c8966002003003899192cc004cdc8809000c56600266e3c04800626eacc05800a00a80a2266008008603400680a0dd7180a000980b800a02a14bd6f7b63048c054c058006602860226ea800d222259800980c801c4c966002b300198009805980a9baa30193016375464b30013008301637540031323259800980e8014400e2c80d0c966002603200315980099b8948010c0600062d1300e3018001405d1640686ea8c06c004c05cdd5000c59015180c980b1baa325980099b8748010c058dd5000c4c8c966002601460306ea800a26464646644b3001302200389919912cc004c04800a26464b30013027002801c59024181280098109baa0038acc004c05800a2b3001302137540070018b20448b203e407c603c6ea80044c966002602200313232598009813001402a2c8118dd6981200098101baa0048acc004c0540062b3001302037540090088b20428b203c4078603c6ea800cc0840122c80f8c07c004c07c00cc07c004c078004c064dd50014590170800980d180b9baa0018b202a3019301a301a301637546006602c6ea8c8cc004004dd6180d180d980b9baa00b22325980099912cc00400a29422653001301f3020001992cc004c038c070dd5000c4dd6980e98101bab3020301d375400314800101b180f800cdd5801a444b30010018acc004cdd780180344cc01400920008a5040751325980099baf4c01014000301f0018acc004cc01800cdd6981018119bab3020001899baf004374c604800514a080f22b30013300600348002266ebc01001e294101e203c30220014080329800800cdd59804980e1baa3009301c3754009223302000233020374c00297ae04004444b3001002899800a6103d87a80004bd6f7b63044c8cc896600266e452201000028acc004cdc7a4410000289980219ba548000cc08cc08400d2f5c00031330044c103d87a8000005407d198008034006446600c0046604a00a002803101f1bae301e00130230033021002407d14a114a114a08100dd31980d99bb037520286e98cc06ccdd81ba90134c010101004bd6f7b63025eb7bdb1808928c4006266006006603a00480b8c06c006942945014456600266e1d2001375a602c00313371e6eb8c05400404e2941014452820288cc004896600264660020026eb0c070c074c074c074c074c074c074c074c074c064dd5001912cc00400629422b30013371e6eb8c07400400e2946266004004603c00280c101b4528c4c8cc004004dd6180e180c9baa0032259800800c528456600264b3001300c301a375400313371e6eb8c078c06cdd500080245282032301d301a3754603a60346ea8c01cc068dd5180e800c528c4cc008008c078005018203640592301a301b301b301b301b301b301b00191192cc004c038c060dd5000c4cdc48011bad301c3019375400314a080b8c06cc060dd5180d980c1baa002488966002601460306ea80422b300159800998008041bad301c301d301d301d301d301d3019375400b132598009807980c9baa001899b89375a603a60346ea8004dd69801980d1baa0068a504060603860326ea8c018c064dd50044528202e8992cc004c02cc064dd5000c4cc010038dd7180e980d1baa0018a5140606038603a603a603a603a60326ea8016294101745660026600201066e012002375a600460326ea801626600601a6eb8c070c074c074c074c064dd5002c528202e405c8b202830180038b202c180a180a180a180a18081baa0048b201c98079baa0079809801a444b300130040028acc004c04cdd5005400e2c80a22b300130080028acc004c04cdd5005400e2c80a22c80890110c044c048004dc3a4000601a6ea800e2c80586018002600e6ea803629344d95900501",
+      "hash": "10682264fb88dcc4fa073f96e0dc8dc9ff67167818a5d8656dcad93f"
+    },
+    {
+      "title": "giftcard.redeem.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "parameters": [
+        {
+          "title": "token_name",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "policy_id",
+          "schema": {
+            "$ref": "#/definitions/ByteArray"
+          }
+        },
+        {
+          "title": "settings_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "settings_token_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        }
+      ],
+      "compiledCode": "5905bb010100222229800aba4aba2aba1aba0aab9faab9eaab9dab9a9bae0059bae0049bae0039bae00248888888888896600264653001300c00198061806800cdc3a4005300c0024888966002600460186ea800e26466453001159800980098079baa0028994c004c050c054c054c0540066464660020026eacc05800c8966002003003899192cc004cdc8809000c56600266e3c04800626eacc05800a00a80a2266008008603400680a0dd7180a000980b800a02a14bd6f7b63048c054c058006602860226ea800d222259800980c801c4c966002b300198009805980a9baa30193016375464b30013008301637540031323259800980e8014400e2c80d0c966002603200315980099b8948010c0600062d1300e3018001405d1640686ea8c06c004c05cdd5000c59015180c980b1baa325980099b8748010c058dd5000c4c8c966002601460306ea800a26464646644b3001302200389919912cc004c04800a26464b30013027002801c59024181280098109baa0038acc004c05800a2b3001302137540070018b20448b203e407c603c6ea80044c966002602200313232598009813001402a2c8118dd6981200098101baa0048acc004c0540062b3001302037540090088b20428b203c4078603c6ea800cc0840122c80f8c07c004c07c00cc07c004c078004c064dd50014590170800980d180b9baa0018b202a3019301a301a301637546006602c6ea8c8cc004004dd6180d180d980b9baa00b22325980099912cc00400a29422653001301f3020001992cc004c038c070dd5000c4dd6980e98101bab3020301d375400314800101b180f800cdd5801a444b30010018acc004cdd780180344cc01400920008a5040751325980099baf4c01014000301f0018acc004cc01800cdd6981018119bab3020001899baf004374c604800514a080f22b30013300600348002266ebc01001e294101e203c30220014080329800800cdd59804980e1baa3009301c3754009223302000233020374c00297ae04004444b3001002899800a6103d87a80004bd6f7b63044c8cc896600266e452201000028acc004cdc7a4410000289980219ba548000cc08cc08400d2f5c00031330044c103d87a8000005407d198008034006446600c0046604a00a002803101f1bae301e00130230033021002407d14a114a114a08100dd31980d99bb037520286e98cc06ccdd81ba90134c010101004bd6f7b63025eb7bdb1808928c4006266006006603a00480b8c06c006942945014456600266e1d2001375a602c00313371e6eb8c05400404e2941014452820288cc004896600264660020026eb0c070c074c074c074c074c074c074c074c074c064dd5001912cc00400629422b30013371e6eb8c07400400e2946266004004603c00280c101b4528c4c8cc004004dd6180e180c9baa0032259800800c528456600264b3001300c301a375400313371e6eb8c078c06cdd500080245282032301d301a3754603a60346ea8c01cc068dd5180e800c528c4cc008008c078005018203640592301a301b301b301b301b301b301b00191192cc004c038c060dd5000c4cdc48011bad301c3019375400314a080b8c06cc060dd5180d980c1baa002488966002601460306ea80422b300159800998008041bad301c301d301d301d301d301d3019375400b132598009807980c9baa001899b89375a603a60346ea8004dd69801980d1baa0068a504060603860326ea8c018c064dd50044528202e8992cc004c02cc064dd5000c4cc010038dd7180e980d1baa0018a5140606038603a603a603a603a60326ea8016294101745660026600201066e012002375a600460326ea801626600601a6eb8c070c074c074c074c064dd5002c528202e405c8b202830180038b202c180a180a180a180a18081baa0048b201c98079baa0079809801a444b300130040028acc004c04cdd5005400e2c80a22b300130080028acc004c04cdd5005400e2c80a22c80890110c044c048004dc3a4000601a6ea800e2c80586018002600e6ea803629344d95900501",
+      "hash": "10682264fb88dcc4fa073f96e0dc8dc9ff67167818a5d8656dcad93f"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "dataType": "bytes"
+    },
+    "Int": {
+      "dataType": "integer"
+    },
+    "Option<aiken/crypto/VerificationKeyHash>": {
+      "title": "Option",
+      "anyOf": [
+        {
+          "title": "Some",
+          "description": "An optional value.",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            }
+          ]
+        },
+        {
+          "title": "None",
+          "description": "Nothing.",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "cardano/assets/AssetName": {
+      "title": "AssetName",
+      "dataType": "bytes"
+    },
+    "cardano/assets/PolicyId": {
+      "title": "PolicyId",
+      "dataType": "bytes"
+    },
+    "cardano/transaction/OutputReference": {
+      "title": "OutputReference",
+      "description": "An `OutputReference` is a unique reference to an output on-chain. The `output_index`\n corresponds to the position in the output list of the transaction (identified by its id)\n that produced that output",
+      "anyOf": [
+        {
+          "title": "OutputReference",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "transaction_id",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "output_index",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "giftcard/MintAction": {
+      "title": "MintAction",
+      "anyOf": [
+        {
+          "title": "Mint",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Burn",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "giftcard/SmartDraftDatum": {
+      "title": "SmartDraftDatum",
+      "description": "Ficha técnica almacenada dentro de cada SmartDraft bloqueado en el contrato.",
+      "anyOf": [
+        {
+          "title": "SmartDraftDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "token_name",
+              "description": "Nombre del token único del SmartDraft.",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "seed_tx_hash",
+              "description": "Hash de la transacción semilla (para reconstruir la política al quemar).",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "seed_output_index",
+              "description": "Índice de salida de la transacción semilla.",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "issuer",
+              "description": "Firma (clave pública) del emisor que creó el SmartDraft.",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "beneficiary",
+              "description": "Beneficiario opcional. Si es Some(pkh), solo esa persona puede cobrar.\n Si es None, es al portador (cobra quien posea y queme el token).",
+              "$ref": "#/definitions/Option<aiken~1crypto~1VerificationKeyHash>"
+            },
+            {
+              "title": "start_time",
+              "description": "Fecha/hora (POSIX ms) desde la cual se habilita el cobro.",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "expiration_time",
+              "description": "Fecha/hora (POSIX ms) de vencimiento. Luego de esta fecha el emisor puede recuperar los fondos.",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "auth_code",
+              "description": "Código único de autenticación del SmartDraft.",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "treasury_pkh",
+              "description": "Dirección de tesorería que recibió la comisión de emisión.",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "fee_lovelace",
+              "description": "Comisión pagada al emitir (tarifa promocional primeros 100 o estándar).",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "giftcard/SpendAction": {
+      "title": "SpendAction",
+      "anyOf": [
+        {
+          "title": "Claim",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Reclaim",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    }
+  }
+}

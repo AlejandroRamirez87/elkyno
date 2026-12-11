@@ -58,3 +58,6 @@ redeem txhash: _install
 
 clean:
     @rm -rf node_modules dist
+# Levanta la interfaz web de SmartDraft en http://localhost:3000
+web: _install
+    npx tsx src/web.ts

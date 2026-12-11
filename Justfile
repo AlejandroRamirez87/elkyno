@@ -27,6 +27,9 @@ build-off-chain:
 test-off-chain:
     @echo '{{BOLD + CYAN}}▶ off-chain · testing · MeshJS{{NORMAL}}'
     @just -f off-chain/Justfile test
+web:
+    @echo '{{BOLD + CYAN}}▶ off-chain · web UI · SmartDraft{{NORMAL}}'
+    @just -f off-chain/Justfile web
 
 # --- Devnet (Yaci DevKit) ---
 test-integration:

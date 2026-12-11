@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartDraft — Giros Digitales en Cardano</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.6rem; color: #fff; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .status-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; }
+    .badge strong { color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h2 { margin-top: 0; font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 12px; margin-bottom: 4px; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: #fff; font-size: 0.95rem; }
+    input:focus { outline: none; border-color: var(--primary); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { width: 100%; margin-top: 16px; padding: 11px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #06281e; }
+    .btn-warning { background: var(--warning); color: #291800; }
+    .btn-sm { width: auto; margin-top: 0; padding: 6px 10px; font-size: 0.8rem; }
+    .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; display: none; font-size: 0.9rem; word-break: break-all; }
+    .alert.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); color: #6ee7b7; display: block; }
+    .alert.err { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .tag { padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    .tag-disp { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .tag-prog { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .tag-cobr { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .tag-recu { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .mono { font-family: monospace; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SmartDraft · Cardano Preprod</h1>
+        <div class="subtitle">Giros y pagarés digitales programables con garantía total de fondos</div>
+      </div>
+      <div class="status-bar">
+        <div class="badge">Red: <strong id="net-name">Cargando...</strong></div>
+        <div class="badge">Emitidos: <strong id="issued-count">-</strong></div>
+        <div class="badge">Tarifa actual: <strong id="current-fee">-</strong> (Promo restantes: <strong id="promo-rem">-</strong>)</div>
+      </div>
+    </header>
+
+    <div id="alert-box" class="alert"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Emitir SmartDraft</h2>
+        <label>Monto en ADA</label>
+        <input type="number" id="amountAda" value="5" min="2" step="0.5" />
+
+        <label>Concepto / Nombre del giro</label>
+        <input type="text" id="tokenName" placeholder="Ej: Pago Factura #104" />
+
+        <label>Beneficiario (Opcional — vacío = al portador)</label>
+        <input type="text" id="beneficiaryAddress" placeholder="addr_test1..." />
+
+        <div class="row">
+          <div>
+            <label>Inicio en (minutos)</label>
+            <input type="number" id="startOffsetMinutes" value="0" min="0" />
+          </div>
+          <div>
+            <label>Vigencia (minutos)</label>
+            <input type="number" id="durationMinutes" value="60" min="2" />
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-create" onclick="createDraft()">Bloquear Fondos y Emitir</button>
+      </div>
+
+      <div class="card">
+        <h2>2. Cobrar o Recuperar por TxHash</h2>
+        <label>Hash de Transacción de Emisión (txHash)</label>
+        <input type="text" id="actionTxHash" placeholder="Pegá el txHash del SmartDraft..." />
+
+        <button class="btn-success" id="btn-claim" onclick="actionDraft('/api/claim', 'btn-claim')">Cobrar SmartDraft (Claim)</button>
+        <button class="btn-warning" id="btn-reclaim" onclick="actionDraft('/api/reclaim', 'btn-reclaim')">Recuperar Vencido (Reclaim)</button>
+
+        <p class="subtitle" style="margin-top:16px;">
+          • <strong>Claim:</strong> Disponible dentro de la ventana de vigencia.<br/>
+          • <strong>Reclaim:</strong> Devuelve los fondos al emisor una vez vencido.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="border:none; margin:0; padding:0;">Historial de SmartDrafts</h2>
+        <button class="btn-primary btn-sm" onclick="loadStatus()">Actualizar</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Código</th>
+              <th>Monto</th>
+              <th>Comisión</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th>TxHash / Acción</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="7" style="color:var(--muted);">Cargando historial...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    function showAlert(msg, isError = false) {
+      const box = document.getElementById('alert-box');
+      box.className = isError ? 'alert err' : 'alert ok';
+      box.innerHTML = msg;
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+
+        document.getElementById('net-name').textContent = data.network;
+        document.getElementById('issued-count').textContent = data.issuedCount;
+        document.getElementById('current-fee').textContent = `${data.currentFeeAda} ADA`;
+        document.getElementById('promo-rem').textContent = data.promoRemaining;
+
+        const tbody = document.getElementById('history-body');
+        if (!data.history || data.history.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Aún no hay SmartDrafts emitidos</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = data.history.map(item => {
+          const cls = item.status === 'Disponible' ? 'tag-disp'
+            : item.status === 'Programado' ? 'tag-prog'
+            : item.status === 'Cobrado' ? 'tag-cobr' : 'tag-recu';
+          const shortHash = `${item.txHash.slice(0, 10)}...${item.txHash.slice(-6)}`;
+          const exp = new Date(item.expirationTimeMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+          return `
+            <tr>
+              <td><strong>${item.tokenName}</strong></td>
+              <td class="mono">${item.authCode}</td>
+              <td>${item.amountAda} ADA</td>
+              <td>${item.feeAda} ADA</td>
+              <td>${exp}</td>
+              <td><span class="tag ${cls}">${item.status}</span></td>
+              <td class="mono">
+                <a href="https://cardanoscan.io{item.txHash}" target="_blank" style="color:#60a5fa;">${shortHash}</a>
+                <button class="btn-primary btn-sm" style="margin-left:6px;" onclick="document.getElementById('actionTxHash').value='${item.txHash}'">Usar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        showAlert(`Error conectando con el servidor: ${err.message}`, true);
+      }
+    }
+
+    async function createDraft() {
+      const btn = document.getElementById('btn-create');
+      btn.disabled = true;
+      showAlert('Construyendo y firmando transacción en Cardano Preprod (esperá ~20-40 seg)...');
+
+      try {
+        const payload = {
+          amountAda: Number(document.getElementById('amountAda').value),
+          tokenName: document.getElementById('tokenName').value.trim(),
+          beneficiaryAddress: document.getElementById('beneficiaryAddress').value.trim(),
+          startOffsetMinutes: Number(document.getElementById('startOffsetMinutes').value),
+          durationMinutes: Number(document.getElementById('durationMinutes').value),
+        };
+
+        const res = await fetch('/api/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+
+        document.getElementById('actionTxHash').value = data.record.txHash;
+        showAlert(`¡SmartDraft emitido en Preprod! TxHash: <a href="https://cardanoscan.io{data.record.txHash}" target="_blank" style="color:#fff;">${data.record.txHash}</a>`);
+        await loadStatus();
+      } catch (err) {
+        showAlert(`Error al emitir: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function actionDraft(endpoint, btnId) {
+      const txHash = document.getElementById('actionTxHash').value.trim();
+      if (!txHash) return showAlert('Pegá o seleccioná un TxHash primero.', true);
+
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      showAlert('Procesando operación en Cardano Preprod (esperá ~20-40 seg)...');
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ txHash }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+
+        showAlert(`¡Confirmado en blockchain! TxHash: <a href="https://cardanoscan.io{data.txHash}" target="_blank" style="color:#fff;">${data.txHash}</a>`);
+        await loadStatus();
+      } catch (err) {
+        showAlert(`Error en ${type}: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

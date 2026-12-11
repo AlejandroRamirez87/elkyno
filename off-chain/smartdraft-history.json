@@ -1,0 +1,30 @@
+[
+  {
+    "txHash": "5e3b29f94317c13149c73ace8caa59cf5d6721a4b15df32441d8017ddce2e7cf",
+    "tokenName": "ale",
+    "authCode": "SD-MXIU85QS",
+    "amountAda": 5,
+    "issuerAddress": "addr_test1qp6djs7377mgcjw3j6ry8u0aet50fyyw7tv8hfvmmtzqg25tg892xsazav7dv0dcw7cumfqfthh280m9u4dgugctdr6sf3fl8v",
+    "beneficiaryAddress": "Al portador (cualquier billetera)",
+    "startTimeMs": 1796984587539,
+    "expirationTimeMs": 1796988187539,
+    "feeAda": 0.05,
+    "status": "Disponible",
+    "createdAt": "2026-12-11T10:23:56.043Z"
+  },
+  {
+    "txHash": "1f437d0aa410399089754a2c5774f8e23c62139801a70df8d9b9cffbe95248cb",
+    "tokenName": "Prueba Web 01",
+    "authCode": "SD-MXI6KKE0",
+    "amountAda": 5,
+    "issuerAddress": "addr_test1qp6djs7377mgcjw3j6ry8u0aet50fyyw7tv8hfvmmtzqg25tg892xsazav7dv0dcw7cumfqfthh280m9u4dgugctdr6sf3fl8v",
+    "beneficiaryAddress": "Al portador (cualquier billetera)",
+    "startTimeMs": 1796944855608,
+    "expirationTimeMs": 1796948455608,
+    "feeAda": 0.05,
+    "status": "Cobrado",
+    "createdAt": "2026-12-10T23:21:21.038Z",
+    "claimTxHash": "81dba0962079b72ad098ee9270b02e432e99c1e31895bfb520340511b2b21613",
+    "updatedAt": "2026-12-10T23:22:46.685Z"
+  }
+]

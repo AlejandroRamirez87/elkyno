@@ -130,23 +130,29 @@ async function poll<T>(
       expect(await settings.read()).toEqual({ paused, pending: null });
     };
 
-    // Create: mint a unique token and lock 5 ADA at the redeem script address.
-    const create = await contract.createGiftCard("IntegrationGift", {
-      lovelace: 5_000_000n,
+        // Create: emitir un SmartDraft con 5 ADA y vencimiento en 60 minutos
+    const now = Date.now();
+    const create = await contract.createSmartDraft({
+      tokenName: "IntegrationDraft",
+      amountLovelace: 5_000_000n,
+      startTimeMs: now - 30_000,
+      expirationTimeMs: now + 3_600_000,
+      authCode: "SD-INT-001",
+      issuedCount: 0,
     });
     await create.sign();
     await create.submit();
     await waitForTx(provider, create.txHash);
     const giftUtxo = await contract.getGiftCardUtxo(create.txHash);
-    expect(giftUtxo, "the create tx should produce a gift-card UTxO").toBeDefined();
+    expect(giftUtxo, "the create tx should produce a SmartDraft UTxO").toBeDefined();
 
-    // Paused: the redeem validator rejects the spend (script evaluation fails).
+    // Paused: el contrato rechaza el cobro mientras está pausado
     await setPaused(true);
-    await expect(contract.redeemGiftCard(giftUtxo!)).rejects.toThrow();
+    await expect(contract.claimSmartDraft(giftUtxo!)).rejects.toThrow();
 
-    // Unpaused: redeeming works again.
+    // Unpaused: el cobro funciona correctamente
     await setPaused(false);
-    const redeem = await contract.redeemGiftCard(giftUtxo!);
+    const redeem = await contract.claimSmartDraft(giftUtxo!);
     await redeem.sign();
     await redeem.submit();
     await waitForTx(provider, redeem.txHash);
